@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { publications } from "../lib/publications";
+import { formatDate, getWritings } from "../lib/writingsIndex";
+import type { PostFrontmatter } from "../types";
+
+const title = "Writing · Max Twelftree";
+const description =
+  "Publications, and notes on inference, model architecture, and ZK systems.";
+
+const writings = await getWritings(
+  await Astro.glob<PostFrontmatter>("../../posts/**/*.mdx"),
+);
+---
+
+<BaseLayout title={title} description={description}>
+  <h1>Writing</h1>
+  <p class="lede">Papers, and notes on whatever else I've been reading.</p>
+
+  <h2>Publications</h2>
+  <ul class="bare">
+    {
+      publications.map((pub) => (
+        <li>
+          <span>
+            {pub.href ? <a href={pub.href}>{pub.title}</a> : pub.title}
+            {pub.coFirst && <span class="star">*</span>}
+          </span>
+          <span class="meta">{pub.venue}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="note">
+    * co-first author. Links coming soon. Full list on <a
+      href="https://scholar.google.com/citations?user=1Z1qw3rI5gEC&hl=en"
+      >Google Scholar</a
+    >.
+  </p>
+
+  <h2>Notes</h2>
+  <ul class="bare">
+    {
+      writings.map((writing) => (
+        <li>
+          <a href={writing.path}>{writing.title}</a>
+          <span class="meta">{formatDate(new Date(writing.date))}</span>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
+
+<style>
+  .star {
+    color: var(--muted);
+  }
+
+  .note {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>

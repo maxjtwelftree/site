@@ -3,6 +3,18 @@
 const tailwindColors = require("tailwindcss/colors");
 const plugin = require("tailwindcss/plugin");
 
+// System serif stack — no webfont ships. Matches the reference site's
+// ui-serif / Iowan Old Style / Charter / Georgia cascade.
+const serif = [
+  "ui-serif",
+  '"Iowan Old Style"',
+  "Charter",
+  "Georgia",
+  "Cambria",
+  '"Times New Roman"',
+  "serif",
+];
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: "class",
@@ -12,35 +24,15 @@ module.exports = {
   content: ["./src/**/*.{astro,ts,tsx,css}"],
   theme: {
     fontFamily: {
-      sans: [
-        "Inter",
-        "ui-sans-serif",
-        "system-ui",
-        "-apple-system",
-        "BlinkMacSystemFont",
-        '"Segoe UI"',
-        "Roboto",
-        '"Helvetica Neue"',
-        "sans-serif",
-        '"Apple Color Emoji"',
-        '"Segoe UI Emoji"',
-        '"Segoe UI Symbol"',
-        '"Noto Color Emoji"',
-      ],
-      serif: [
-        '"Brygada 1918"',
-        "ui-serif",
-        "Georgia",
-        "Cambria",
-        '"Times New Roman"',
-        "serif",
-      ],
+      // Everything is serif. `sans` is kept as a key so existing `font-sans`
+      // usages don't fall back to a browser default.
+      sans: serif,
+      serif: serif,
       mono: [
-        "Fira Code",
         "ui-monospace",
+        '"SF Mono"',
         "SFMono-Regular",
         "Menlo",
-        "Monaco",
         "Consolas",
         '"Liberation Mono"',
         "monospace",
@@ -53,11 +45,17 @@ module.exports = {
       black: tailwindColors.black,
       white: tailwindColors.white,
 
-      gray: tailwindColors.neutral,
+      // Warm neutral, not cool. Every existing `text-gray-*` becomes warm.
+      gray: tailwindColors.stone,
+
+      accent: {
+        DEFAULT: "#b54a2c",
+        dark: "#e07a55",
+      },
     },
     extend: {
       maxWidth: {
-        container: "43rem",
+        container: "40rem",
       },
       animation: {
         "scale-up": "scale-up 150ms ease-in",

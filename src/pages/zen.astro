@@ -1,23 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Link from "../components/Link.astro";
 const title = "Komorebi";
 const description = "A mindfulness app inspired by the late Thich Nhat Hanh";
 ---
 
 <BaseLayout title={title} description={description}>
-  <h1 slot="header-content" class="mt-2 text-gray-600 dark:text-gray-500">
-    <Link href="/">Max Twelftree</Link>
-  </h1>
-  <main class="zaduma-prose py-10">
-    <h2 class="mb-1 text-2xl font-bold">Komorebi</h2>
-    <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
-      Inspired by the late Thich Nhat Hanh.
-    </p>
-    <p class="mb-8 text-sm italic text-gray-500 dark:text-gray-400">
-      A reminder to breathe and stay grounded throughout the day, regardless of
-      the activity or environment around you.
-    </p>
+  <h1>Komorebi</h1>
+  <p class="lede">
+    A mindfulness app inspired by the late Thich Nhat Hanh. A reminder to
+    breathe and stay grounded through the day, whatever is going on around you.
+  </p>
 
     <div class="zen-photo-single">
       <img src="/zen/IMG_0380.JPG" alt="Thich Nhat Hanh" loading="lazy" />
@@ -27,7 +19,7 @@ const description = "A mindfulness app inspired by the late Thich Nhat Hanh";
     <p>
       After finishing my degree I wanted to find something that genuinely helped
       me feel calm and present. Listening to his Dharma talks gave me that. This
-      app is a small attempt to carry some of that stillness into daily life — a
+      app is a small attempt to carry some of that stillness into daily life, a
       quiet nudge to slow down and breathe, especially as things get busier.
     </p>
 
@@ -78,9 +70,8 @@ const description = "A mindfulness app inspired by the late Thich Nhat Hanh";
     </div>
 
     <div class="zen-link">
-      <Link href="https://github.com/maxjtwelftree/zen">View on GitHub →</Link>
+      <a href="https://github.com/maxjtwelftree/zen">View on GitHub →</a>
     </div>
-  </main>
 </BaseLayout>
 
 <style>
@@ -90,13 +81,15 @@ const description = "A mindfulness app inspired by the late Thich Nhat Hanh";
 
   .zen-photo-single img {
     width: 100%;
-    border-radius: 12px;
+    border-radius: 2px;
+    border: 1px solid var(--line);
     object-fit: cover;
   }
 
   .zen-caption {
+    text-align: center;
     font-size: 0.8rem;
-    color: #9b9590;
+    color: var(--muted);
     font-style: italic;
     margin-top: 0.5rem;
   }
@@ -104,7 +97,7 @@ const description = "A mindfulness app inspired by the late Thich Nhat Hanh";
   .zen-photo-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    gap: 0.5rem;
     margin: 2rem 0;
   }
 
@@ -112,25 +105,27 @@ const description = "A mindfulness app inspired by the late Thich Nhat Hanh";
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 2px;
+    border: 1px solid var(--line);
   }
 
   .zen-screenshot-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    gap: 0.5rem;
     margin: 2rem 0;
   }
 
   .zen-screenshot-grid img {
     width: 100%;
-    border-radius: 12px;
+    border-radius: 2px;
+    border: 1px solid var(--line);
     object-fit: cover;
   }
 
   .zen-link {
     margin-top: 2rem;
     padding-top: 1.5rem;
-    border-top: 1px solid rgba(156, 163, 175, 0.2);
+    border-top: 1px solid var(--line);
   }
 </style>

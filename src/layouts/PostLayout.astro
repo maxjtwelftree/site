@@ -26,26 +26,12 @@ const description = frontmatter.description || ""
 ---
 
 <BaseLayout title={frontmatter.title} ogImage={ogImage} description={description}>
-  <main class="zaduma-prose py-4">
-    <header
-      class="flex justify-between items-start sm:items-center flex-col sm:flex-row"
-    >
-      <h1 class="!my-0">{frontmatter.title}</h1>
-      <div class="text-gray-600 dark:text-gray-400 text-right">
-        {
-          readingTime.minutes > 1 && (
-            <>
-              <span>{readingTime.text}</span>
-              {" · "}
-            </>
-          )
-        }
-        <time
-          datetime={date.toISOString()}
-          class="tabular-nums tracking-tighter"
-        >
-          {formatDate(date)}
-        </time>
+  <article class="post zaduma-prose">
+    <header>
+      <h1>{frontmatter.title}</h1>
+      <div class="meta">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        {readingTime.minutes > 1 && <> &middot; {readingTime.text}</>}
       </div>
     </header>
     {
@@ -54,14 +40,14 @@ const description = frontmatter.description || ""
       )
     }
     <slot />
-  </main>
+  </article>
   <TableOfContents headings={headings} />
   <style is:global>
      {
       /* make the spacing even when there's no callout nor image */
     }
-    .zaduma-prose > header + :is(p, .zaduma-aside) {
-      margin-top: 2em;
+    .post > header + :is(p, .zaduma-aside) {
+      margin-top: 2rem;
     }
   </style>
 </BaseLayout>

@@ -1,8 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Link from '../components/Link.astro';
-const title = "Recent Travels";
-const description = "Some of the places I've been lucky enough to visit more recently :)";
+const title = "Travel · Max Twelftree";
+const description = "Places I've been lucky enough to visit.";
 
 const countries = [
   {
@@ -113,37 +112,43 @@ const countries = [
 ---
 
 <BaseLayout title={title} description={description}>
-<h1 slot="header-content" class="text-gray-600 dark:text-gray-500 mt-2"><Link href="/">Max Twelftree</Link></h1>
-  <main class="py-10 zaduma-prose">
-    <h2 class="text-2xl font-bold mb-1">Recent Travels</h2>
-    <p class="text-gray-500 dark:text-gray-400 text-sm mb-8">Some of the places I've been lucky enough to visit recently :)</p>
+  <h1>Travel</h1>
+  <p class="lede">
+    Places I've been lucky enough to visit. Photos are mine, mostly taken badly.
+  </p>
 
-    {countries.map((country) => (
-      <section class="mb-12">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="text-3xl">{country.flag}</span>
-          <h3 class="text-lg font-semibold">{country.name}</h3>
-          {country.recent && (
-            <span class="text-xs bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 px-2 py-0.5 rounded-full">recent</span>
-          )}
-        </div>
-        <div class:list={[
-          "grid gap-3",
-          country.photos.length === 1 ? "grid-cols-1" : "grid-cols-2"
-        ]}>
+  {
+    countries.map((country) => (
+      <section>
+        <h2>
+          <span class="flag">{country.flag}</span>
+          {country.name}
+        </h2>
+        <div class="gallery">
           {country.photos.map((photo) => (
-            <div class="overflow-hidden rounded-lg">
-              <img
-                src={photo.src}
-                alt={photo.caption}
-                class="w-full h-64 object-cover hover:scale-105 transition-transform duration-300"
-                loading="lazy"
-              />
-
-            </div>
+            <figure>
+              <img src={photo.src} alt={photo.caption} loading="lazy" />
+            </figure>
           ))}
         </div>
       </section>
-    ))}
-  </main>
+    ))
+  }
 </BaseLayout>
+
+<style>
+  h2 {
+    /* Flag emoji shouldn't be uppercased or letter-spaced into nonsense. */
+    text-transform: none;
+    letter-spacing: 0.04em;
+  }
+
+  /* JSX collapses whitespace between expressions, so the gap is explicit. */
+  .flag {
+    margin-right: 0.45rem;
+  }
+
+  figure {
+    margin: 0;
+  }
+</style>

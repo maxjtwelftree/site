@@ -1,13 +1,7 @@
 ---
-import brygadaPath from "@fontsource-variable/brygada-1918/files/brygada-1918-latin-wght-italic.woff2";
-import interPath from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2";
-
 import InitColorScheme from "../lib/color-scheme/InitColorScheme.astro";
-import GrainOverlay from "../lib/GrainOverlay/GrainOverlay.astro";
-import { Link } from "../lib/Link";
 import ScrollbarStyles from "../lib/ScrollbarStyles.astro";
 import SocialCardMetaTags from "../lib/SocialCardMetaTags.astro";
-import type { PostFrontmatter } from "../types";
 
 import "../global-styles/base.css";
 import "../global-styles/controls.css";
@@ -24,118 +18,63 @@ interface Props {
 
 const { title, description, ogImage } = Astro.props;
 
-const posts = (await Astro.glob<PostFrontmatter>("../../posts/**/*.mdx"))
-  .filter((p) => (import.meta.env.PROD ? !p.frontmatter.draft : true))
-  .map((p) => ({
-    href: p.frontmatter.path,
-    title: p.frontmatter.title,
-    date: p.frontmatter.date,
-  }));
+const nav = [
+  { href: "/", label: "about" },
+  { href: "/travels", label: "travel" },
+  { href: "/writing", label: "writing" },
+];
 
-posts.sort((a, b) => {
-  return new Date(b.date).getTime() - new Date(a.date).getTime();
-});
+// Standalone pages that aren't posts and shouldn't light up a nav item.
+const standalone = ["/zen", "/admin"];
 
+// A post at /some-post should light up "writing", not "about".
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const currentHref =
+  nav.find((item) => item.href === path)?.href ??
+  (standalone.includes(path) ? null : "/writing");
+
+const year = new Date().getFullYear();
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    {
-      [interPath, brygadaPath].map((href) => (
-        <link
-          rel="preload"
-          href={href}
-          as="font"
-          type="font/woff2"
-          crossorigin
-        />
-      ))
-    }
 
     <SocialCardMetaTags ogImage={ogImage} />
 
     <link rel="icon" type="image/svg+xml" href="/favi.svg" />
 
-    
-    <!-- Adding Font Awesome stylesheet (6.5.1 includes the letterboxd brand icon) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Styles for footer icons -->
-    <style>
-      /* Adjusts the spacing to 5px on the left and right for icons */
-      .footer-icons i {
-          margin: 0 5px;
-      }
-
-      /* Adjusts the spacing to the right and left of each anchor tag */
-      .footer-icons a {
-          margin-right: 5px;
-          margin-left: 5px;
-      }
-
-      /* Removes the right margin on the last anchor tag */
-      .footer-icons a:last-child {
-          margin-right: 0;
-      }
-
-      /* Add these styles to your style tag or external stylesheet */
-      .photo-panel {
-        /* ... other styles ... */
-        display: flex;
-        justify-content: center; /* Align items horizontally */
-        align-items: center; /* Align items vertically */
-        flex-wrap: wrap;
-        position: fixed; /* Overlay on top of your page content */
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
-        backdrop-filter: blur(0); /* No blur initially */
-        opacity: 0; /* Make the panel initially invisible */
-        visibility: hidden; /* Hide the panel initially */
-        transition: backdrop-filter 0.5s ease, visibility 0s 0.5s, opacity 0.5s ease; /* Smooth transitions */
-        z-index: 100; /* Adjust if needed to be above everything else */
-      }
-
-      .photo-panel img {
-        max-width: 100px; /* Adjust size as needed */
-        margin: 0 10px; /* Add space between images */
-        opacity: 0;
-        transform: scale(0.8); /* Start smaller and scale up */
-        transition: opacity 0.5s ease 0.5s, transform 0.5s ease 0.5s; /* Delayed fade-in and scale transition */
-      }
-
-      /* The 'active' class will control the visibility and blurring effect */
-      .photo-panel.active {
-        visibility: visible;
-        backdrop-filter: blur(5px); /* Apply blur to the background */
-        opacity: 1; /* Fade in the panel */
-      }
-
-      .photo-panel.active img {
-        opacity: 1; /* Fade in images */
-        transform: scale(1); /* Scale images to normal size */
-      }
-    </style>
     <title>{title}</title>
     <InitColorScheme />
   </head>
   <body>
-    <div class="max-w-container mx-auto px-4">
-      <header
-        class="flex justify-between items-center -mt-2"
-        style={{ height: "37.5px" }}
-      >
-        <slot name="header-content">
-          <Link href="/">← back</Link>
-        </slot>
-      </header>
+    <div class="page">
+      <nav class="site-nav">
+        {
+          nav.map((item) => (
+            <a
+              href={item.href}
+              aria-current={item.href === currentHref ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
       <slot />
-      <GrainOverlay opacity={0.25} />
     </div>
+    <footer class="site-footer">
+      &copy; {year} &middot; <a href="https://github.com/maxjtwelftree">github</a
+      > &middot; <a href="https://x.com/mxwellllll">x</a> &middot; <a
+        href="https://www.linkedin.com/in/maxjtwelftree/">linkedin</a
+      > &middot; <a
+        href="https://scholar.google.com/citations?user=1Z1qw3rI5gEC&hl=en"
+        >scholar</a
+      > &middot; <a href="https://letterboxd.com/mxwelllll/">letterboxd</a> &middot;
+      <a href="mailto:max@maincode.com">email</a>
+    </footer>
     <ScrollbarStyles />
   </body>
 </html>
