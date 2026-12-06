@@ -5,7 +5,7 @@ import type { PostFrontmatter } from "../types";
 
 const title = "Max Twelftree";
 const description =
-  "Machine learning engineer and research scientist. Inference, model architecture, GPUs, ZK systems.";
+  "Engineer working across design and product. GPUs, infrastructure, design. Runs Bind, forward deployed engineering for startups.";
 
 const writings = (
   await getWritings(await Astro.glob<PostFrontmatter>("../../posts/**/*.mdx"))
@@ -15,17 +15,17 @@ const work = [
   {
     name: "Bind",
     href: "https://bindlabs.co",
-    note: "forward deployed engineering",
+    note: "design and engineering for startups",
   },
   {
     name: "Matilda",
     href: "https://matilda.com",
-    note: "sovereign Australian AI",
+    note: "Australia's sovereign AI platform",
   },
   {
     name: "Fivecast",
     href: "https://www.fivecast.com",
-    note: "open-source intelligence",
+    note: "open-source intelligence platform",
   },
 ];
 ---
@@ -33,13 +33,20 @@ const work = [
 <BaseLayout title={title} description={description}>
   <h1>Max Twelftree</h1>
   <p class="lede">
-    Machine learning engineer and research scientist living in Australia.
+    Engineer working across design and product, living in Australia.
   </p>
   <p>
-    I work on inference, model architecture, GPUs, and ZK systems, mostly on how
-    large models are served and what they cost to serve well. I graduated from
-    the University of Adelaide with a bachelor's degree in mathematics and
-    computer science, where I focused on machine learning and philosophy.
+    I run <a href="https://bindlabs.co">Bind</a>, where I join startups to
+    design and build their products, from the screens customers use to the AI
+    and servers behind them. I work with each team directly, starting with a <a
+      class="nowrap"
+      href="https://bindlabs.co/#contact">30-minute call</a
+    >.
+  </p>
+  <p>
+    I'm interested in GPUs, infrastructure, design and product: what it takes to
+    make software that is fast, cheap to run and good to use. I graduated from
+    the University of Adelaide in mathematics and computer science.
   </p>
   <p>
     Some of my work lives on <a href="https://github.com/maxjtwelftree"
@@ -81,5 +88,9 @@ const work = [
   .more {
     margin-top: 1rem;
     font-size: 0.85rem;
+  }
+
+  .nowrap {
+    white-space: nowrap;
   }
 </style>
