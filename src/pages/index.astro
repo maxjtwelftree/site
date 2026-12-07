@@ -1,43 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { formatDate, getWritings } from "../lib/writingsIndex";
-import type { PostFrontmatter } from "../types";
 
 const title = "Max Twelftree";
 const description =
   "Engineer working on GPUs, infrastructure, systems and design. Runs Bind, engineering & ML for startups.";
-
-const writings = (
-  await getWritings(await Astro.glob<PostFrontmatter>("../../posts/**/*.mdx"))
-).slice(0, 4);
-
-const work = [
-  {
-    name: "Bind",
-    href: "https://bindlabs.co",
-    note: "engineering & ML for startups",
-  },
-  {
-    name: "Unfiltered Intelligence",
-    href: "https://unfilteredintelligence.co",
-    note: "shopper research for beauty brands",
-  },
-  {
-    name: "Matilda",
-    href: "https://matilda.com",
-    note: "Australia's sovereign AI platform",
-  },
-  {
-    name: "Fivecast",
-    href: "https://www.fivecast.com",
-    note: "open-source intelligence platform",
-  },
-  {
-    name: "MIT Media Lab",
-    href: "https://www.media.mit.edu/groups/human-dynamics/overview/",
-    note: "Human Dynamics group",
-  },
-];
 ---
 
 <BaseLayout title={title} description={description}>
@@ -53,12 +19,6 @@ const work = [
     >. I sometimes invest in the companies I work with.
   </p>
   <p>
-    I'm interested in GPUs, infrastructure and systems: what it takes to make
-    software fast, dependable and cheap to run. I care about design too, and the
-    small details that make something good to use. I graduated from the
-    University of Adelaide in mathematics and computer science.
-  </p>
-  <p>
     Some of my work lives on <a href="https://github.com/maxjtwelftree"
       >GitHub</a
     >. For business enquiries, email <a href="mailto:hi@bindlabs.co"
@@ -67,39 +27,9 @@ const work = [
       >maxjtwelftree@gmail.com</a
     >.
   </p>
-
-  <h2>Select work</h2>
-  <ul class="bare">
-    {
-      work.map((item) => (
-        <li>
-          <a href={item.href}>{item.name}</a>
-          <span class="meta">{item.note}</span>
-        </li>
-      ))
-    }
-  </ul>
-
-  <h2>Writing</h2>
-  <ul class="bare">
-    {
-      writings.map((writing) => (
-        <li>
-          <a href={writing.path}>{writing.title}</a>
-          <span class="meta">{formatDate(new Date(writing.date))}</span>
-        </li>
-      ))
-    }
-  </ul>
-  <p class="more"><a href="/writing">all writing</a></p>
 </BaseLayout>
 
 <style>
-  .more {
-    margin-top: 1rem;
-    font-size: 0.85rem;
-  }
-
   .nowrap {
     white-space: nowrap;
   }
