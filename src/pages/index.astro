@@ -5,7 +5,7 @@ import type { PostFrontmatter } from "../types";
 
 const title = "Max Twelftree";
 const description =
-  "Engineer working on GPUs, infrastructure, systems and design. Runs Bind, forward deployed engineering for startups.";
+  "Engineer working on GPUs, infrastructure, systems and design. Runs Bind, engineering & ML for startups.";
 
 const writings = (
   await getWritings(await Astro.glob<PostFrontmatter>("../../posts/**/*.mdx"))
@@ -15,7 +15,7 @@ const work = [
   {
     name: "Bind",
     href: "https://bindlabs.co",
-    note: "forward deployed engineering for startups",
+    note: "engineering & ML for startups",
   },
   {
     name: "Unfiltered Intelligence",
