@@ -1,5 +1,5 @@
 ---
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -114,24 +114,31 @@ const countries = [
 ];
 
 // Small WebP copies made by `pnpm photos` (scripts/optimize-photos.mjs).
-// A photo without copies falls back to the original file.
 const WIDTHS = [400, 800];
+// The photo's rendered width, from base.css: 17px root, 40rem page with 1.5rem
+// padding, two columns with a 0.5rem gap, one column at 30rem and below.
+const SIZES =
+  "(max-width: 30rem) calc(100vw - 51px), (max-width: 680px) calc(50vw - 30px), 310px";
 
 function image(src: string) {
   const name = path.parse(src).name;
   const urls = WIDTHS.map((w) => `/photos/optimized/${name}-${w}.webp`);
-  const ready = urls.every((url) =>
-    existsSync(path.join(process.cwd(), "public", url)),
-  );
+  const ready = urls.every((url) => {
+    const file = path.join(process.cwd(), "public", url);
+    return existsSync(file) && statSync(file).size > 0;
+  });
   if (!ready) {
-    console.warn(
-      `travels: no optimized copies for ${src}, run \`pnpm photos\``,
-    );
+    const message = `travels: no optimized copies for ${src}, run \`pnpm photos\` and commit public/photos/optimized`;
+    // Fail deploys rather than ship the multi-megabyte original; locally,
+    // fall back to it so the page still works.
+    if (process.env.VERCEL || process.env.CI) throw new Error(message);
+    console.warn(message);
     return { src };
   }
   return {
     src: urls[urls.length - 1],
     srcset: urls.map((url, i) => `${url} ${WIDTHS[i]}w`).join(", "),
+    sizes: SIZES,
   };
 }
 ---
@@ -153,14 +160,10 @@ function image(src: string) {
           {country.photos.map((photo) => {
             // The first gallery is on screen at load, so don't defer it.
             const first = c === 0;
-            // `sizes` is the photo's rendered width, from base.css: 17px root,
-            // 40rem page with 1.5rem padding, two columns with a 0.5rem gap,
-            // one column at 30rem and below.
             return (
               <figure>
                 <img
                   {...image(photo.src)}
-                  sizes="(max-width: 30rem) calc(100vw - 51px), (max-width: 680px) calc(50vw - 30px), 310px"
                   alt={photo.caption}
                   loading={first ? "eager" : "lazy"}
                   fetchpriority={first ? "high" : "auto"}
