@@ -5,7 +5,7 @@ import type { PostFrontmatter } from "../types";
 
 const title = "Max Twelftree";
 const description =
-  "Engineer working on GPUs, infrastructure and systems. Runs Bind, forward deployed engineering for startups.";
+  "Engineer working on GPUs, infrastructure, systems and design. Runs Bind, forward deployed engineering for startups.";
 
 const writings = (
   await getWritings(await Astro.glob<PostFrontmatter>("../../posts/**/*.mdx"))
@@ -45,18 +45,18 @@ const work = [
   <p class="lede">Engineering &amp; infrastructure.</p>
   <p>
     I run <a href="https://bindlabs.co">Bind</a>, where I join startups as an
-    engineer to build their products and the infrastructure behind them, from
-    the app customers use down to the servers and GPUs it runs on. I work with
-    each team directly, starting with a <a
+    engineer to design and build their products and the infrastructure behind
+    them, from the app customers use down to the servers and GPUs it runs on. I
+    work with each team directly, starting with a <a
       class="nowrap"
       href="https://bindlabs.co/#contact">30-minute call</a
     >. I sometimes invest in the companies I work with.
   </p>
   <p>
     I'm interested in GPUs, infrastructure and systems: what it takes to make
-    software fast, dependable and cheap to run, with design that makes it good
-    to use. I graduated from the University of Adelaide in mathematics and
-    computer science.
+    software fast, dependable and cheap to run. I care about design too, and the
+    small details that make something good to use. I graduated from the
+    University of Adelaide in mathematics and computer science.
   </p>
   <p>
     Some of my work lives on <a href="https://github.com/maxjtwelftree"
