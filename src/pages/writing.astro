@@ -1,21 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { publications } from "../lib/publications";
-import { formatDate, getWritings } from "../lib/writingsIndex";
-import type { PostFrontmatter } from "../types";
 
 const title = "Writing · Max Twelftree";
 const description =
-  "Publications, and notes on inference, model architecture, and ZK systems.";
-
-const writings = await getWritings(
-  await Astro.glob<PostFrontmatter>("../../posts/**/*.mdx"),
-);
+  "Publications on LLM serving, optimizers and distributed training.";
 ---
 
 <BaseLayout title={title} description={description}>
   <h1>Writing</h1>
-  <p class="lede">Papers, and notes on whatever else I've been reading.</p>
+  <p class="lede">Papers.</p>
 
   <h2>Publications</h2>
   <ul class="bare">
@@ -31,24 +25,7 @@ const writings = await getWritings(
       ))
     }
   </ul>
-  <p class="note">
-    * co-first author. Links coming soon. Full list on <a
-      href="https://scholar.google.com/citations?user=1Z1qw3rI5gEC&hl=en"
-      >Google Scholar</a
-    >.
-  </p>
-
-  <h2>Notes</h2>
-  <ul class="bare">
-    {
-      writings.map((writing) => (
-        <li>
-          <a href={writing.path}>{writing.title}</a>
-          <span class="meta">{formatDate(new Date(writing.date))}</span>
-        </li>
-      ))
-    }
-  </ul>
+  <p class="note">* co-first author.</p>
 </BaseLayout>
 
 <style>

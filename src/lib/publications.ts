@@ -16,24 +16,12 @@ export const publications: Publication[] = [
   },
   {
     title:
-      "OpenDC-Infer-LC: Benchmarking Production-Valid Long-Context and RAG LLM Serving",
-    venue: "EMNLP 2026 Industry Track",
-    coFirst: true,
-  },
-  {
-    title:
-      "Voice of Australian-AI: Learning Australian Assistant Voice Without Caricature",
-    venue: "EMNLP 2026 Industry Track",
-    coFirst: true,
-  },
-  {
-    title:
       "Where Muon's Advantage Lives: Small-Scale Causal Localization of an Optimizer's Effect on Learned Features",
     venue: "MOSS @ COLM 2026",
   },
   {
     title:
       "When Should DiLoCo Synchronize? Calibrated Workload-Aware Scheduling for Co-Located Training and Serving",
-    venue: "Under review",
+    venue: "Best paper @ AJCAI",
   },
 ];
