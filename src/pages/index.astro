@@ -3,28 +3,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const title = "Max Twelftree";
 const description =
-  "I run Bind Engineering. We’re building a free market for compute so anyone can buy as much or as little as they need.";
+  "I’m interested in AI infrastructure and the APAC supply chain.";
 ---
 
 <BaseLayout title={title} description={description}>
   <h1>Max Twelftree</h1>
-  <p class="lede">Engineering, design &amp; machine learning.</p>
+  <p class="lede">{description}</p>
   <p>
-    I run <a href="https://bind.engineering">Bind Engineering</a>. Our goal is
-    to make compute a commodity, available to anyone who needs it.
-  </p>
-  <p>
-    If you need a GPU for an hour and mine is sitting idle, you should be able
-    to buy that hour from me. That’s the free market we’re building.
-  </p>
-  <p>
-    <a class="nowrap" href="https://cal.com/maxjtwelftree">Let’s talk</a> if
-    you’re buying compute or have capacity to spare.
+    What happens between a chip leaving a fab in Taiwan and a GPU cluster
+    running its first job in an Australian data centre?
   </p>
 </BaseLayout>
-
-<style>
-  .nowrap {
-    white-space: nowrap;
-  }
-</style>
